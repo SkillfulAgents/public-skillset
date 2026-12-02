@@ -56,6 +56,7 @@ Rows that come from the defaults (timelines, folder READMEs, folder sizes, front
 |---|---|
 | Broken link | If the target moved, find it by name and fix the link. Otherwise remove the link and note it on the page. |
 | Page past its review interval | Re-check it against its sources. Update it and its `last_checked`, or mark it stale if the source can't be reached. |
+| A page cites a version of a source (a commit, a revision) and the source has changed since | Re-check the claims that rest on it. Update the page and the version it links, or mark what no longer holds. |
 | A line about a date that has passed (a due date, a deadline, an upcoming event) | Re-check it against its sources. With no recorded outcome, say "outcome unknown". |
 | Page past its `until` date, or its project, ticket or PR has ended | Archive it, giving the end as the reason. |
 | Source a reader can't open (private notes, a moved file) | Replace it with the original link, finding moved files by name. If there's none, mark the page `inferred`. |
