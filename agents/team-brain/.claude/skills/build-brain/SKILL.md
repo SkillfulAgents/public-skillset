@@ -75,23 +75,27 @@ How to pace it:
 
 Read structure and summaries first, then go deep where the signals point. Starting points by kind of source:
 
-| Source | Read first | Usually gives you |
-|---|---|---|
-| Website | home, about, product, pricing, blog, careers, docs | what the team says about itself, product summary, dated snapshots of pricing and positioning |
-| Docs / wiki | page tree, top-level and most-linked pages, recently edited pages | a map of what's written down, glossary terms, decisions |
-| Chat | channel list, purposes, pins, member counts, then recent threads in the main channels, read for decisions | channel guide, decision records, roles, how the team works |
-| Issue tracker | teams, projects, cycles, labels, recently finished work | what's being built and its status, roadmap shape, team structure |
-| Code host | repos by recent activity, READMEs of the most active ones, architecture docs | system map, tech stack, repo guide (links only) |
-| File storage | folder tree, recently changed files, brand and template folders | an asset guide; copies of the canonical brand files |
-| Calendar | recurring events: names, cadence and attendee counts only | the team's operating rhythm |
-| Email / CRM | only as the sensitivity decisions allow | customer and partner overview |
+| Source | Read first | Beside the main feed | Usually gives you |
+|---|---|---|---|
+| Website | home, about, product, pricing, blog, careers, docs | changelog, status page | what the team says about itself, product summary, dated snapshots of pricing and positioning |
+| Docs / wiki | page tree, top-level and most-linked pages, recently edited pages | database schemas, comments, linked files | a map of what's written down, glossary terms, decisions |
+| Chat | channel list, purposes, pins, member counts, then recent threads in the main channels, read for decisions | channel tabs, canvases, bookmarks, lists | channel guide, decision records, roles, how the team works |
+| Issue tracker | teams, projects, cycles, labels, recently finished work | documents on issues and projects, comments, project settings | what's being built and its status, roadmap shape, team structure |
+| Code host | repos by recent activity, READMEs of the most active ones, architecture docs | `docs/` folders and runbooks, workflow files, pinned and tracking issues | system map, tech stack, repo guide (links only) |
+| File storage | folder tree, recently changed files, brand and template folders | files shared from people's own drives, every tab of a spreadsheet or doc | an asset guide; copies of the canonical brand files |
+| Calendar | recurring events: names, cadence and attendee counts only | | the team's operating rhythm |
+| Email / CRM | only as the sensitivity decisions allow | | customer and partner overview |
 
 A team's tools point at each other: chat links repos, READMEs link organizations, docs link drives. Follow those links, and when two candidates fit, prefer the official, most active one.
+
+**Coverage.** For each source, record in `_brain/sources.md` how it shares (per page, per file, per channel, by scope), which side surfaces hold content, so upkeep watches only those, and what you met but couldn't open, with who could fix it.
 
 Things that have gone wrong before:
 - A rate-limited API can answer "success" with nothing in it. An empty result isn't proof that nothing's there, so confirm another way.
 - When crawling the storage the brain itself lives in, exclude the brain's folder, or you'll index yourself.
 - A crawl through one person's account sees their private material too. The sensitivity decisions still apply.
+- Exporting a spreadsheet as CSV keeps only its first tab. Read every tab.
+- A source can hold another agent's mirror or digest of something else. It isn't team knowledge by default: go to what it copies.
 
 When a crawl will need redoing later (re-syncs, a second person's account), write yourself a small script for it and keep it with this skill.
 
@@ -134,7 +138,7 @@ When you judge it ready, say so, show the final structure and what's still open,
 ## Handing off
 
 1. Check the brain against the system prompt's guarantees: the index matches, links resolve, every page has its sources and labels, and nothing sensitive went in without a decision.
-2. Move the unresolved leads and questions to your memory, marked for maintenance. Make sure `_brain/sources.md` lists every source with how deeply it was read and when.
+2. Move the unresolved leads and questions to your memory, marked for maintenance. Make sure `_brain/sources.md` lists every source with its coverage: how deeply it was read and when, which side surfaces hold content, and what's out of reach.
 3. Make sure maintenance will have everything it depends on, written down rather than only in this conversation: which accounts map to which sources, and the in-scope list.
 4. Mark the build done in your memory, even if the session drifted into other topics. A build left half-closed will re-ask settled questions next time.
 5. Write the first sync summary, the way the `maintain-brain` skill's Summarize step describes, with what the build added.

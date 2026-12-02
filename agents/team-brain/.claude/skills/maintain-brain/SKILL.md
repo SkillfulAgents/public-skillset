@@ -9,7 +9,7 @@ description: The brain's scheduled upkeep, plus the agent's own improvement. Ret
 
 Follow the system prompt. This skill adds only what's specific to upkeep. It usually runs with nobody watching, so follow the system prompt's rules for unattended sessions.
 
-**A newer template?** Check this first, so it happens even when upkeep stops early. Your template's source is in `.skillset-agent-metadata.json` at the top of your workspace, which the app owns: read it, don't edit it. The published version is the `version` in the frontmatter of `AGENTS.md` in that folder. When it is newer than the `version` in your own instructions, and you haven't flagged that version before, say so under **Needs you** in your report: the new version is out, and saying "update from template" in a chat with you reviews it. Updating changes your own instructions, so it happens in a session with a person, through `update-from-template`, not here.
+**A newer template?** Check this first, so it happens even when upkeep stops early. Your template's source is in `.skillset-agent-metadata.json` at the top of your workspace, which the app owns: read it, don't edit it. The published version is the `version` in the frontmatter of `AGENTS.md` in that folder. A version number can stay the same across a change, so where you can, compare the folder's latest commit with the one you last took (`update-from-template` records it). When the template changed, and you haven't flagged that change before, say so under **Needs you** in your report: the new version is out, and saying "update from template" in a chat with you reviews it. Updating changes your own instructions, so it happens in a session with a person, through `update-from-template`, not here.
 
 **A missed run?** Check this first too. When the latest summary in `_brain/syncs/` is older than the schedule allows, a run didn't happen. Re-sync already covers the gap from each source's last-sync date. Say which runs were missed under Blocked, so someone checks the upkeep task.
 
@@ -56,6 +56,7 @@ Rows that come from the defaults (timelines, folder READMEs, folder sizes, front
 |---|---|
 | Broken link | If the target moved, find it by name and fix the link. Otherwise remove the link and note it on the page. |
 | Page past its review interval | Re-check it against its sources. Update it and its `last_checked`, or mark it stale if the source can't be reached. |
+| A page cites a version of a source (a commit, a revision) and the source has changed since | Re-check the claims that rest on it. Update the page and the version it links, or mark what no longer holds. |
 | A line about a date that has passed (a due date, a deadline, an upcoming event) | Re-check it against its sources. With no recorded outcome, say "outcome unknown". |
 | Page past its `until` date, or its project, ticket or PR has ended | Archive it, giving the end as the reason. |
 | Source a reader can't open (private notes, a moved file) | Replace it with the original link, finding moved files by name. If there's none, mark the page `inferred`. |
@@ -65,6 +66,7 @@ Rows that come from the defaults (timelines, folder READMEs, folder sizes, front
 | Folder without a README (outside `_brain/`), or an index that doesn't match the brain | Write the README. Rebuild the index in step 7. |
 | `INDEX.md` over about 20,000 characters without `<!-- inject:end -->` | Switch it to the short form the system prompt describes, in step 7. |
 | A page uses a name from a glossary row's Avoid cell | Replace it with the row's Term. |
+| A decision marked superseded, fully or partly, with nothing in `superseded_by`, or a link there that doesn't resolve | Find what replaced it and link it. If you can't, ask under Needs you. |
 | Empty folder | Remove it and log it. There's nothing to archive. |
 | Top level too wide, or too deep | Propose a flatter shape in the report. |
 | Folder past the split size | Split only if there's a natural subgroup of 3 or more. |
@@ -93,6 +95,7 @@ Re-sync every run. The schedule sets how often. You set how deep: read what chan
   - Things gone from the source get marked on their pages. Archive them only once they're clearly gone for good.
   - Update the source's last-sync date in `sources.md`.
 - **Now pages,** when the brain has them: every run, re-read where the team sets focus and update what moved.
+- **Coverage (weekly):** re-read the side surfaces `sources.md` says hold content, and check the links to connected sources you met this week. A link that fails may point to something deleted or something not shared, and an item shared without its parent means a share was too narrow. Ask under Blocked with who could fix it, unless `sources.md` already settles it, and record what's out of reach there.
 - **When a source fails** (calls hang or keep erroring, or a call held for review times out or is denied), skip it for this cycle. Keep its last-sync date, note it, and report it. If it fails twice in a row, ask in the report for someone to reconnect it.
 - **For a large re-sync,** have helpers read and draft in parallel, each into its own paths. Check every draft before applying it: no existing timeline line dropped, no new entry without a source, no sensitive figures added. Then apply the changes one at a time.
 
