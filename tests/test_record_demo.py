@@ -24,11 +24,18 @@ def require_browser_runtime():
         pytest.importorskip("playwright")
 
 
+CLICK_PAGE = """<body style="background:red">
+<button onclick="setTimeout(() => {document.body.style.background='blue';document.querySelector('output').hidden=false}, 150)">Confirm</button>
+<output hidden>Saved</output>"""
+CLICK_PLAN = [
+    {"show": "button", "hold": 0.8},
+    {"click": "button", "show": "output", "hold": 0.9},
+]
+
+
 def record(tmp_path, plan):
     page = tmp_path / "fixture.html"
-    page.write_text("""<body style="background:red">
-<button onclick="setTimeout(() => {document.body.style.background='blue';document.querySelector('output').hidden=false}, 150)">Confirm</button>
-<output hidden>Saved</output>""")
+    page.write_text(CLICK_PAGE)
     scene = tmp_path / "plan.json"
     scene.write_text(json.dumps(plan))
     return subprocess.run(
@@ -42,15 +49,13 @@ def record(tmp_path, plan):
 
 def test_record_actual_click_and_delayed_result(tmp_path):
     require_browser_runtime()
-    result = record(
-        tmp_path,
-        [
-            {"show": "button", "hold": 0.8},
-            {"click": "button", "show": "output", "hold": 0.9},
-        ],
-    )
+    result = record(tmp_path, CLICK_PLAN)
     assert result.returncode == 0, result.stderr
-    out = tmp_path / "result.mp4"
+    check_scene_timing(tmp_path / "result.mp4")
+
+
+def check_scene_timing(out):
+    # A video can have the right total duration while missing most of the opening.
     raw = subprocess.check_output(
         [
             "ffmpeg",
@@ -59,7 +64,7 @@ def test_record_actual_click_and_delayed_result(tmp_path):
             "-i",
             out,
             "-vf",
-            "fps=5,crop=4:4",
+            "fps=10,crop=4:4",
             "-pix_fmt",
             "rgb24",
             "-f",
@@ -67,8 +72,11 @@ def test_record_actual_click_and_delayed_result(tmp_path):
             "-",
         ]
     )
-    assert len(raw) >= 7 * 48
-    assert raw[48] > 220 and raw[-46] > 220
+    # Sample one center pixel per frame, allowing one frame of timing jitter.
+    red, blue = raw[0::48], raw[2::48]
+    assert len(red) >= 17
+    assert min(red[:7]) > 220 and max(blue[:7]) < 35
+    assert min(blue[-8:]) > 220 and max(red[-8:]) < 35
 
 
 @pytest.mark.parametrize(
@@ -154,13 +162,16 @@ def test_bundled_node_capture(tmp_path, monkeypatch):
         monkeypatch.setenv("PATH", str(driver) + os.pathsep + os.environ["PATH"])
         monkeypatch.setitem(capture.__globals__, "GAMUT_CORE", driver / "package")
     page = tmp_path / "demo.html"
-    page.write_text("""<button onclick="this.hidden=true;document.querySelector('output').hidden=false">Go</button>
-<output hidden>Complete</output>""")
+    # Include a slow render so keeping the first N seconds would also fail.
+    page.write_text(
+        "<script>const until = performance.now() + 500; while (performance.now() < until) {}</script>"
+        + CLICK_PAGE
+    )
     plan = tmp_path / "steps.json"
-    plan.write_text('[{"show":"button"},{"click":"button","show":"output"}]')
+    plan.write_text(json.dumps(CLICK_PLAN))
     out = tmp_path / "clip.mp4"
     capture(page, plan, out)
-    assert out.stat().st_size > 0
+    check_scene_timing(out)
 
 
 def test_packaged_dashboard(tmp_path):

@@ -22,9 +22,12 @@ async function capture() {
     });
     await context.route('**/*', route => route.abort());
     const page = await context.newPage();
+    const opened = performance.now();
     page.setDefaultTimeout(5000);
     await page.setContent(html);
     await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(() => new Promise(resolve =>
+      requestAnimationFrame(() => requestAnimationFrame(resolve))));
     const video = page.video();
     const start = performance.now();
     for (const [index, step] of steps.entries()) {
@@ -55,7 +58,7 @@ async function capture() {
     }
     const seconds = (performance.now() - start) / 1000;
     await context.close();
-    process.stdout.write(JSON.stringify({ clip: await video.path(), seconds }));
+    process.stdout.write(JSON.stringify({ clip: await video.path(), setup: (start - opened) / 1000, seconds }));
   } finally {
     await browser.close();
   }

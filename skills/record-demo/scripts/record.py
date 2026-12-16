@@ -36,7 +36,7 @@ def read_plan(path: Path) -> list[dict]:
     return steps
 
 
-def capture(html: str, steps: list[dict], scratch: Path) -> tuple[Path, float]:
+def capture(html: str, steps: list[dict], scratch: Path) -> tuple[Path, float, float]:
     encoder = shutil.which("ffmpeg")
     if not encoder or not shutil.which("ffprobe"):
         raise ValueError("Install ffmpeg with libx264 and ffprobe before recording")
@@ -53,14 +53,15 @@ def capture(html: str, steps: list[dict], scratch: Path) -> tuple[Path, float]:
                     scratch,
                     cache,
                 ],
-                input=json.dumps(dict(html=html, steps=steps, viewport=VIEWPORT)),
+                input=json.dumps({"html": html, "steps": steps, "viewport": VIEWPORT}),
+                check=False,
                 capture_output=True,
                 text=True,
             )
             if run.returncode:
                 raise ValueError(run.stderr.strip() or "Chromium recording failed")
             result = json.loads(run.stdout)
-            return Path(result["clip"]), result["seconds"]
+            return Path(result["clip"]), result["setup"], result["seconds"]
 
     try:
         from playwright.sync_api import Error
@@ -74,7 +75,9 @@ def capture(html: str, steps: list[dict], scratch: Path) -> tuple[Path, float]:
         raise ValueError(f"Playwright could not record the page: {exc}") from exc
 
 
-def capture_python(html: str, steps: list[dict], scratch: Path) -> tuple[Path, float]:
+def capture_python(
+    html: str, steps: list[dict], scratch: Path
+) -> tuple[Path, float, float]:
     from playwright.sync_api import Error, expect, sync_playwright
 
     with sync_playwright() as engine:
@@ -89,10 +92,15 @@ def capture_python(html: str, steps: list[dict], scratch: Path) -> tuple[Path, f
         )
         context.route("**/*", lambda route: route.abort())
         page = context.new_page()
+        opened = time.monotonic()
         page.set_default_timeout(5000)
         try:
             page.set_content(html)
             page.evaluate("document.fonts.ready")
+            # Let Chromium paint the opening scene before starting the action clock.
+            page.evaluate(
+                "new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))"
+            )
             video = page.video
             start = time.monotonic()
             for index, step in enumerate(steps, 1):
@@ -116,7 +124,7 @@ def capture_python(html: str, steps: list[dict], scratch: Path) -> tuple[Path, f
         finally:
             context.close()
             browser.close()
-        return video.path(), duration
+        return video.path(), start - opened, duration
 
 
 def record(source: Path, plan: Path, output: Path) -> None:
@@ -125,17 +133,22 @@ def record(source: Path, plan: Path, output: Path) -> None:
     steps = read_plan(plan)
     with tempfile.TemporaryDirectory(dir=output.parent.resolve()) as directory:
         scratch = Path(directory)
-        clip, seconds = capture(source.read_text(encoding="utf-8"), steps, scratch)
+        clip, setup, seconds = capture(
+            source.read_text(encoding="utf-8"), steps, scratch
+        )
         tmp = scratch / "result.mp4"
         cmd = ["ffmpeg", "-v", "error", "-nostdin", "-xerror"]
-        # Keep the action interval, trimming browser initialization from the head.
+        # Playwright can pad the last frame when the page closes. Seeking from
+        # the end would replace part of the opening scene with that padding.
         subprocess.run(
             [
                 *cmd,
-                "-sseof",
-                str(-seconds),
+                "-ss",
+                str(setup),
                 "-i",
                 clip,
+                "-t",
+                str(seconds),
                 "-an",
                 "-c:v",
                 "libx264",
