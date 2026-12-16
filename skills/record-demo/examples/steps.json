@@ -1,0 +1,5 @@
+[
+  {"show":"#total:has-text('1,100 tickets')","hold":1.5},
+  {"click":"#filter","show":"#june","hold":1},
+  {"click":"#june","show":"#total:has-text('1,700 tickets')","hold":2}
+]

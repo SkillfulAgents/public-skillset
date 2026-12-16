@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Ticket sales · Offline demo</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 60px auto; width: 960px; background: #f6f4ee; color: #192d31; font: 22px system-ui }
+  header, section, aside { display: flex; align-items: center; justify-content: space-between }
+  header { padding-bottom: 22px; border-bottom: 1px solid #a2ada7 }
+  header b { font: bold 28px Georgia, serif }
+  small { font-size: 15px; letter-spacing: 2px }
+  main { background: white; margin-top: 28px; padding: 32px 40px; border-radius: 18px }
+  h1 { font-size: 28px; margin: 0 }
+  strong { font-size: 48px; letter-spacing: -2px }
+  button { font: inherit; border: none; border-radius: 10px; padding: 12px 22px; background: #12584c; color: white }
+  nav { display: flex; gap: 10px; margin: 20px 0 }
+  nav[hidden] { display: none }
+  nav button { font-size: 19px; background: #e4f2ed; color: #12584c }
+  aside { margin-top: 24px; gap: 20px }
+  label { width: 150px }
+  meter { flex: 1; height: 40px }
+  meter::-webkit-meter-bar { background: #eeefe9; border: 0 }
+  meter::-webkit-meter-optimum-value { background: #199078 }
+  output { min-width: 70px; text-align: right; font-variant-numeric: tabular-nums }
+</style>
+<header><b>Fieldhouse Museum</b><small>FICTIONAL DATA · OFFLINE DEMO</small></header>
+<main>
+  <section><h1>Ticket sales</h1><button id="filter" aria-expanded="false">Filter by month ▾</button></section>
+  <nav hidden><button id="may">May</button><button id="june">June</button></nav>
+  <section><strong id="total"></strong><span id="period"></span></section>
+  <div id="chart"></div>
+</main>
+<script>
+  const panel = document.querySelector('nav');
+  const filter = document.querySelector('#filter');
+  filter.onclick = () => {
+    panel.hidden = !panel.hidden;
+    filter.setAttribute('aria-expanded', String(!panel.hidden));
+  };
+  const months = {May: [420, 310, 220, 150], June: [610, 510, 330, 250]};
+  function selectMonth(name) {
+    const counts = months[name];
+    document.querySelector('#total').textContent = counts.reduce((a, b) => a + b).toLocaleString('en-US') + ' tickets';
+    document.querySelector('#period').textContent = name;
+    document.querySelector('#chart').innerHTML = counts.map((value, i) =>
+      `<aside><label>Week ${i + 1}</label><meter max="700" value="${value}"></meter><output>${value}</output></aside>`
+    ).join('');
+    panel.hidden = true;
+    filter.setAttribute('aria-expanded', 'false');
+  }
+  document.querySelector('#may').onclick = () => selectMonth('May');
+  document.querySelector('#june').onclick = () => selectMonth('June');
+  selectMonth('May');
+</script>
+</html>
