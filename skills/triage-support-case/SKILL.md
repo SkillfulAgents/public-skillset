@@ -2,7 +2,7 @@
 name: triage-support-case
 description: "Group customer complaints, distinguish separate issues, assess impact, route support tickets and draft replies."
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
 ---
 
 Check authorized case history and the current routing guide for issue owners and priority rules. Compare the affected operation, timing and outcome even when there is no software version. Without a directory, suggest a responsible function and mark the assignment unconfirmed. Draft only.

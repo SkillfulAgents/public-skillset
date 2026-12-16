@@ -2,7 +2,7 @@
 name: monitor-changes
 description: "Track changes in keyed CSV or TSV snapshots of prices, stock or membership. Compare two exports for additions, changed fields and missing records. Distinguish incomplete scans from removals."
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
 ---
 
 Locate the current export and last complete snapshot for the same population. Confirm filters, stable key and field meanings against the export guide. Missing pages or changed filters make removals uncertain. If only one snapshot exists, offer a baseline instead of a change report.

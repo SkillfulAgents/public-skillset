@@ -2,7 +2,7 @@
 name: maintain-knowledge-base
 description: "Update repeated wording or fix broken links across Markdown knowledge base pages, wikis and handbooks. Stage changes for review."
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
 ---
 
 Find the current docs root, approved change and publication exclusions in the project guide. Check a page and its backlinks. For hosted wikis, work from an authorized Markdown export, verify link targets and flag unsupported embeds. With only rich text, propose edits in the native editor instead of converting the wiki blindly.

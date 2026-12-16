@@ -2,7 +2,7 @@
 name: record-demo
 description: "Record a silent screen walkthrough of an offline browser prototype or self-contained HTML demo. Replay clicks and verify visible results."
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
 ---
 
 # Record a local walkthrough

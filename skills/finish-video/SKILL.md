@@ -2,7 +2,7 @@
 name: finish-video
 description: "Combine video clips and recordings into one MP4. Resize footage, normalize frame rates and keep audio aligned across silent cuts."
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
 ---
 
 # Finish a video

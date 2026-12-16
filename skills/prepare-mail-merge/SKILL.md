@@ -2,7 +2,7 @@
 name: prepare-mail-merge
 description: "Prepare personalized email drafts from a contact list and a template with private links. Hold opt-outs, duplicate identities and shared URLs. No sending."
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
 ---
 
 Locate the approved recipient export, link ownership record, suppression policy and template. Check one allowed and one excluded row against the policy where available. Resolve multiple consent fields or unclear meanings before drafting. For a renamed CSV, append `--columns ref address display claim consent --flags yes no` using the actual headers in ID, email, name, link, flag order. Values mean allowed then suppressed and match exactly. Extra columns are ignored only in mapped mode.

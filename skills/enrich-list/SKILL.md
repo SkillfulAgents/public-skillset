@@ -2,7 +2,7 @@
 name: enrich-list
 description: "Enrich a CSV spreadsheet from local records or approved directory exports. Match entities, fill missing fields, cite sources and resume interrupted batches."
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
 ---
 
 # Enrich a CSV

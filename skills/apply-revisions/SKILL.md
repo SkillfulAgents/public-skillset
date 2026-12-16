@@ -2,7 +2,7 @@
 name: apply-revisions
 description: "Incorporate reviewer comments into a Markdown or text document, flag conflicting edits and preserve approved sections."
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
 ---
 
 Locate the current draft, review list and approval boundaries. Check the source version against the comments. Use a team convention for locating protected content only after confirming it applies to this draft.

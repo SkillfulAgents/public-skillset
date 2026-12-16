@@ -2,7 +2,7 @@
 name: reconcile-metrics
 description: "Verify conversion, completion or success rates from event logs. Recalculate daily and overall results with the correct eligibility rules and reporting time zone."
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
 ---
 
 # Reconcile event rates

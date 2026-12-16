@@ -7,13 +7,13 @@
       "name": "apply-revisions",
       "path": "skills/apply-revisions/SKILL.md",
       "description": "Incorporate reviewer comments into a Markdown or text document, flag conflicting edits and preserve approved sections.",
-      "version": "0.1.0"
+      "version": "1.0.0"
     },
     {
       "name": "clean-import",
       "path": "skills/clean-import/SKILL.md",
       "description": "Clean CSV data before import. Remove duplicates, validate IDs and dates, and separate rows with conflicts for review.",
-      "version": "0.1.0"
+      "version": "1.0.0"
     },
     {
       "name": "dream",
@@ -25,55 +25,55 @@
       "name": "enrich-list",
       "path": "skills/enrich-list/SKILL.md",
       "description": "Enrich a CSV spreadsheet from local records or approved directory exports. Match entities, fill missing fields, cite sources and resume interrupted batches.",
-      "version": "0.1.0"
+      "version": "1.0.0"
     },
     {
       "name": "finish-video",
       "path": "skills/finish-video/SKILL.md",
       "description": "Combine video clips and recordings into one MP4. Resize footage, normalize frame rates and keep audio aligned across silent cuts.",
-      "version": "0.1.0"
+      "version": "1.0.0"
     },
     {
       "name": "maintain-knowledge-base",
       "path": "skills/maintain-knowledge-base/SKILL.md",
       "description": "Update repeated wording or fix broken links across Markdown knowledge base pages, wikis and handbooks. Stage changes for review.",
-      "version": "0.1.0"
+      "version": "1.0.0"
     },
     {
       "name": "monitor-changes",
       "path": "skills/monitor-changes/SKILL.md",
       "description": "Track changes in keyed CSV or TSV snapshots of prices, stock or membership. Compare two exports for additions, changed fields and missing records. Distinguish incomplete scans from removals.",
-      "version": "0.1.0"
+      "version": "1.0.0"
     },
     {
       "name": "prepare-mail-merge",
       "path": "skills/prepare-mail-merge/SKILL.md",
       "description": "Prepare personalized email drafts from a contact list and a template with private links. Hold opt-outs, duplicate identities and shared URLs. No sending.",
-      "version": "0.1.0"
+      "version": "1.0.0"
     },
     {
       "name": "reconcile-metrics",
       "path": "skills/reconcile-metrics/SKILL.md",
       "description": "Verify conversion, completion or success rates from event logs. Recalculate daily and overall results with the correct eligibility rules and reporting time zone.",
-      "version": "0.1.0"
+      "version": "1.0.0"
     },
     {
       "name": "record-demo",
       "path": "skills/record-demo/SKILL.md",
       "description": "Record a silent screen walkthrough of an offline browser prototype or self-contained HTML demo. Replay clicks and verify visible results.",
-      "version": "0.1.0"
+      "version": "1.0.0"
     },
     {
       "name": "sync-records",
       "path": "skills/sync-records/SKILL.md",
       "description": "Compare source and destination records to plan updates by ID, preserve local edits and flag conflicting changes across lists or directories. CSV dry run only.",
-      "version": "0.1.0"
+      "version": "1.0.0"
     },
     {
       "name": "triage-support-case",
       "path": "skills/triage-support-case/SKILL.md",
       "description": "Group customer complaints, distinguish separate issues, assess impact, route support tickets and draft replies.",
-      "version": "0.1.0"
+      "version": "1.0.0"
     }
   ],
   "agents": [

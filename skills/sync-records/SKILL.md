@@ -2,7 +2,7 @@
 name: sync-records
 description: "Compare source and destination records to plan updates by ID, preserve local edits and flag conflicting changes across lists or directories. CSV dry run only."
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
 ---
 
 # Plan a record sync

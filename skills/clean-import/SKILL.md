@@ -2,7 +2,7 @@
 name: clean-import
 description: "Clean CSV data before import. Remove duplicates, validate IDs and dates, and separate rows with conflicts for review."
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
 ---
 
 Check the destination import template against the incoming headers. Find its exact key, required columns, date format and duplicate rules. If the source differs, normalize a copy only when the conversion is unambiguous.
