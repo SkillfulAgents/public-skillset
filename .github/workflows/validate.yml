@@ -85,6 +85,17 @@ jobs:
       - name: Validate generated index and metadata
         run: uv run tests/test_generate_index.py
 
+      - name: Test standalone skills with local fixtures
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          uv run --no-project --with pytest --with playwright playwright install --with-deps chromium --only-shell
+          uv run --no-project --with pytest --with playwright python -m pytest -q \
+            tests/test_clean_import.py tests/test_enrich_list.py tests/test_finish_video.py \
+            tests/test_reconcile_metrics.py tests/test_record_demo.py \
+            tests/test_apply_revisions.py tests/test_sync_records.py \
+            tests/test_maintain_knowledge_base.py tests/test_mail_merge_and_snapshots.py
+
       - name: Validate Bot Directory templates
         run: uv run tests/test_botdirectory_templates.py
 

@@ -1,6 +1,47 @@
 # Gamut Public Skillset
 
-A public collection of agent templates and skills for the Gamut app.
+[Standalone skills](#standalone-skills) give an existing agent a reusable procedure. [Agent templates](#agent-templates) give a new agent a starting role, instructions and tools.
+
+## Standalone skills
+
+Open a skill to read the instructions the agent receives. The workflow skills below each include three example requests. The helper links open the local code.
+
+| Skill | Example request | Helper |
+|---|---|---|
+| [Clean Import](skills/clean-import/SKILL.md) | “Clean this customer CSV and separate duplicate IDs and invalid dates for review.” | [Python](skills/clean-import/scripts/clean.py) |
+| [Monitor Changes](skills/monitor-changes/SKILL.md) | “Compare these inventory exports. Flag price changes and distinguish missing rows from confirmed removals.” | [Python](skills/monitor-changes/scripts/run.py) |
+| [Prepare Mail Merge](skills/prepare-mail-merge/SKILL.md) | “Draft these invitations. Hold opt-outs and anyone sharing a private link. Don’t send.” | [Python](skills/prepare-mail-merge/scripts/run.py) |
+| [Finish Video](skills/finish-video/SKILL.md) | “Join the silent intro and lecture recordings into one MP4. Keep the audio in sync.” | [Python](skills/finish-video/scripts/finish.py) |
+| [Record Demo](skills/record-demo/SKILL.md) | “Record a silent walkthrough of this offline HTML prototype. Show the confirmation after checkout.” | [Python](skills/record-demo/scripts/record.py) · [Browser](skills/record-demo/scripts/capture.cjs) |
+| [Apply Revisions](skills/apply-revisions/SKILL.md) | “Apply these edits to a copy of the Markdown draft. Leave approved sections alone.” | [Python](skills/apply-revisions/scripts/revise.py) |
+| [Maintain Knowledge Base](skills/maintain-knowledge-base/SKILL.md) | “Update the returns policy across our Markdown wiki and repair links to the moved page.” | [Python](skills/maintain-knowledge-base/scripts/refresh.py) |
+| [Reconcile Metrics](skills/reconcile-metrics/SKILL.md) | “Recalculate daily and overall checkout conversion from this event log. Exclude test orders.” | [Python](skills/reconcile-metrics/scripts/rate.py) |
+| [Sync Records](skills/sync-records/SKILL.md) | “Use the last agreed snapshot to plan directory updates. Flag conflicting local edits before we write anything.” | [Python](skills/sync-records/scripts/plan.py) |
+| [Triage Support Case](skills/triage-support-case/SKILL.md) | “Do these two complaints describe the same issue? Suggest owners and draft replies.” | Instructions only |
+| [Enrich List](skills/enrich-list/SKILL.md) · Worked example | “Fill in cities from this local directory. Cite each match and leave ambiguous names blank.” | [Python](skills/enrich-list/scripts/enrich.py) |
+| [Dream](skills/dream/SKILL.md) | “Review recent sessions for repeated mistakes and propose improvements to your instructions.” | Gamut session tools |
+
+### Try a skill locally
+
+Run this from the repository root with Python 3.11+ and [uv](https://docs.astral.sh/uv/). It uses four fictional rows and a local directory. No account or API key is required.
+
+```sh
+(
+  cd skills/enrich-list || exit 1
+  work=$(mktemp -d) || exit 1
+  uv run --no-project python scripts/enrich.py examples/rows.csv examples/facts.csv "$work/result.csv" --fields city &&
+    cat "$work/result.csv"
+)
+```
+
+Only row 002 should get a city (Denver). The other three rows show how the helper handles an ambiguous name, conflicting sources and missing evidence.
+
+### How skills are packaged
+
+- Each standalone skill lives in `skills/<name>/`. Its `SKILL.md` contains the name, description, version and instructions. Keep scripts and examples in the same folder. Gamut copies the folder on installation.
+- A skill inside `agents/<template>/.claude/skills/` travels with that template. The [catalog](index.json) lists standalone skills separately. After changing metadata, run `uv run generate_index.py` and `uv run tests/test_generate_index.py`.
+- Use authorized sources and private working copies. With permission, save verified field mappings in private workspace notes. Recheck them before reuse. Keep team data out of this repository.
+- Video helpers require FFmpeg, FFprobe and a filesystem that supports hard links. Record Demo uses the Gamut image’s bundled Chromium and Node Playwright with FFmpeg VP8 support. Outside that environment it needs Python Playwright and its matching Chromium and recorder. Use trusted, self-contained HTML only.
 
 ## Agent Templates
 
@@ -458,7 +499,7 @@ uv run tests/test_generate_index.py
 │       ├── seo/           (state: config, backlogs, CRM, log)
 │       ├── artifacts/     (SEO master dashboard app)
 │       └── .claude/skills/...
-├── skills/          (future standalone skills)
+├── skills/          (standalone skills and their helpers)
 ├── index.json
 ├── generate_index.py
 ├── tests/
