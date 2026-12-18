@@ -2,7 +2,7 @@
 name: dream
 description: Scheduled self-review ("dream") for any agent. Re-reads the agent's own recent sessions, learns from corrections, friction and what worked, then updates its memory and improves its skills, with every change cited and reversible. Proposes, never applies, changes to standing instructions. Use when the user says "/dream", "dream", "set up dreaming", "reflect on recent sessions" or "consolidate your memory", or when a scheduled task asks to run the dream skill.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # Dream
@@ -54,9 +54,9 @@ Keep only the last 30 entries in `runs`.
 
 ## Setup
 
-1. **Ask the cadence** with `AskUserQuestion`: nightly at 3am (recommended, `0 3 * * *`), weekly on Sunday at 3am (`0 3 * * 0`), or every 6 hours (`0 */6 * * *`). "Other" takes any cron expression.
+1. **Ask the cadence** with `AskUserQuestion`: every night at 3am (recommended), every Sunday at 3am, or every 6 hours. The person reads the question, each choice and its description exactly as you write them, so use plain words. A description says what will happen ("Reviews the day's sessions while you are away"). Never show a cron expression or any other code. "Other" takes a time in the person's own words ("weekdays at 7am"); work out the cron expression yourself, and ask again only when the time is unclear. Keep the cron expressions for step 4: `0 3 * * *`, `0 3 * * 0`, `0 */6 * * *`.
 2. **Ask for a focus** in one open question, for example "anything to focus on or ignore?". Empty is fine.
-3. **Write the state file.** Set `last_run_at` to now minus one cadence interval (7 days for a custom cron), so the first dream reads a normal window.
+3. **Write the state file.** Set `last_run_at` to now minus one cadence interval (7 days for a custom time), so the first dream reads a normal window.
 4. **Schedule** with `mcp__user-input__schedule_task`: type `cron`, the chosen expression, name `Dream`, prompt `Run the dream skill (scheduled). Mode: run.` Read `/opt/gamut/docs/scheduling-and-resuming.md` first if you have not this session.
 5. **Run the first dream now** (go to Run), and tell the user it is starting.
 
